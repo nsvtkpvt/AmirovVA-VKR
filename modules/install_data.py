@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = "https://github.com/nsvtkpvt/AmirovVKR/releases/download/1.0/"
+URL = "https://github.com/nsvtkpvt/AmirovVA-VKR/releases/download/1.0/"
 ARCHIVES = {
     "data.zip": ("data", 10100),
     "models.zip": ("models", 16),
