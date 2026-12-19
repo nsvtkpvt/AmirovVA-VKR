@@ -3,3 +3,4 @@
 *.cmd text eol=crlf
 *.csv -text
 *.jsonl -text
+libraries/* binary

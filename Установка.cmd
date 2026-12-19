@@ -13,6 +13,8 @@ if not exist "requirements.txt" goto incomplete
 if not exist "requirements-checks.txt" goto incomplete
 if not exist "modules\install_data.py" goto incomplete
 if not exist "main.py" goto incomplete
+if not exist "libraries\torch.part1" goto incomplete
+if not exist "libraries\torch.part2" goto incomplete
 if exist ".venv" goto verify
 echo [1/4] Проверка Python 3.13...
 set "PY=%LocalAppData%\Programs\Python\Python313\python.exe"
@@ -42,7 +44,10 @@ python -m venv .venv || goto failed
 :verify
 "%VENV_PY%" -c "%CHECK%" >nul 2>&1 || goto broken
 echo [2/4] Установка библиотек для программы и проверки таблиц...
-"%VENV_PY%" -m pip install -r requirements.txt -r requirements-checks.txt || goto failed
+set "TORCH=.venv\torch-2.11.0-cp313-cp313-win_amd64.whl"
+copy /b /y libraries\torch.part1+libraries\torch.part2 "%TORCH%" >nul || goto failed
+"%VENV_PY%" -m pip install --no-index --find-links=libraries "%TORCH%" -r requirements.txt -r requirements-checks.txt || goto failed
+del "%TORCH%"
 echo [3/4] Проверка библиотек...
 "%VENV_PY%" -m pip check || goto failed
 "%VENV_PY%" -c "import tkinter,torch,torchvision,cv2,numpy,pandas,matplotlib; from PIL import ImageTk; from pycocotools.cocoeval import COCOeval; from ultralytics import YOLO,RTDETR" || goto failed

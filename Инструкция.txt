@@ -1,4 +1,10 @@
-﻿После установки откройте «Запуск.cmd». 
+﻿Распакуйте ZIP целиком и откройте «Установка.cmd» в Windows x64.
+Если Python 3.13 x64 отсутствует, установщик предложит загрузить его через WinGet.
+Библиотеки для Python 3.13 x64 устанавливаются из папки libraries без обращения к PyPI.
+Две части PyTorch объединяются автоматически.
+Данные и модели загружаются из релиза 1.0, если рядом с установщиком нет
+архивов data.zip, models.zip и mad.zip.
+После установки откройте «Запуск.cmd».
 Команды для PowerShell из папки программы:
 
     .\.venv\Scripts\python.exe main.py       # запуск программы
@@ -23,6 +29,15 @@ results        ответы моделей, списки классов и та�
 examples       снимки для начального просмотра
 modules        части программы, которые вызывает main.py
 research       данные и исходный код для проверки результатов
+libraries      установочные пакеты из PyPI с исходными сведениями о лицензиях
+
+Исходные тексты сторонних библиотек доступны в разделе Download files на PyPI.
+Для каждого пакета выберите версию из имени файла в libraries.
+Ultralytics, Ultralytics Platform и THOP распространяются по AGPL-3.0:
+https://pypi.org/project/ultralytics/8.4.217/#files
+https://pypi.org/project/ultralytics-platform/0.2.13/#files
+https://pypi.org/project/ultralytics-thop/2.2.6/#files
+Certifi (MPL-2.0): https://pypi.org/project/certifi/2026.11.20/#files
 
 Список наборов хранится в datasets.json, модели указаны в models.json.
 В vehicles.json задано соответствие классов ImageNet типам транспорта.
